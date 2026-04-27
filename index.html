@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>QUIZ GEN | Luxury Quiz Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" id="meta-theme-color" content="#020308">
+</head>
+<body data-theme="midnight">
+    <div class="background-blobs"></div>
+
+    <!-- Luxury Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand">QUIZ GEN</div>
+        <div class="nav-actions">
+            <button id="home-toggle" class="icon-btn-nav" title="Басты бет">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </button>
+            <button id="settings-toggle" class="icon-btn-nav" title="Баптаулар">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h3>Баптаулар</h3>
+            
+            <div class="setting-item">
+                <label>Визуалды стиль</label>
+                <select id="setting-theme" class="custom-select">
+                    <option value="midnight">Midnight Onyx</option>
+                    <option value="light">Pure Minimalist</option>
+                    <option value="ocean">Deep Ocean</option>
+                    <option value="aura">Cosmic Aura</option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <span>Бірден тексеру</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="setting-instant-feedback" checked>
+                        <span class="slider"></span>
+                    </div>
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <span>Авто-өту</span>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="setting-auto-next" checked>
+                        <span class="slider"></span>
+                    </div>
+                </label>
+            </div>
+            
+            <div class="setting-item">
+                <label style="margin-bottom: 0.5rem; display: block;">Кешігу: <span id="delay-val" style="color: var(--accent-1); font-weight: 800;">2</span>с</label>
+                <input type="range" id="setting-delay" min="1" max="5" value="2" class="modern-range">
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" id="close-settings">Сақтау</button>
+        </div>
+    </div>
+
+    <main id="app">
+        <!-- Home Screen -->
+        <section id="home-screen" class="active">
+            <header>
+                <h1 class="glitch-text">QUIZ<br>GEN</h1>
+                <p class="subtitle">Сұрақтарыңызды премиум тесттерге айналдырыңыз</p>
+            </header>
+
+            <div class="upload-container" id="drop-zone">
+                <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <p style="font-size: 1.2rem; font-weight: 600;">Файлды осы жерге тастаңыз</p>
+                <p style="color: var(--text-dim); margin-top: 0.5rem; margin-bottom: 2rem;">немесе компьютерден таңдаңыз</p>
+                <button class="btn-primary" id="file-select-btn">Файлды Жүктеу</button>
+                <input type="file" id="file-input" hidden accept=".txt">
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section id="dashboard-screen">
+            <header>
+                <h2 style="font-size: 2.5rem; font-weight: 800;">Сайт Мәзірі</h2>
+                <p id="total-questions-info" style="color: var(--accent-1); font-weight: 600;">0 сұрақ табылды</p>
+            </header>
+            
+            <div class="dashboard-actions">
+                <button class="btn-special" id="start-session-mode">
+                    <span class="icon">⚡</span>
+                    <div class="text">
+                        <strong>Сессия Режимі</strong>
+                        <small>50 кездейсоқ сұрақ • 60 минут</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="quiz-grid" id="quiz-list">
+                <!-- Quiz cards will be injected here -->
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn-outline" id="back-to-upload">Жаңа файл жүктеу</button>
+            </div>
+        </section>
+
+        <!-- Quiz Play Screen -->
+        <section id="quiz-play-screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar" id="quiz-progress"></div>
+                </div>
+                <div class="quiz-meta">
+                    <div class="left-meta">
+                        <span id="quiz-title" style="font-weight: 800; color: var(--text);">Тест #1</span>
+                        <span id="question-counter" style="margin-left: 1rem; color: var(--text-dim);">1 / 50</span>
+                    </div>
+                    <div class="right-meta">
+                        <div id="quiz-timer" class="timer" style="display: none;">01:00:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" id="question-container">
+                <h3 id="question-text">Сұрақ жүктелуде...</h3>
+                <div class="variants-list" id="variants-container">
+                    <!-- Variants will be injected here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button class="btn-outline" id="prev-btn">Артқа</button>
+                <div id="auto-next-indicator" class="auto-next-indicator"></div>
+                <button class="btn-primary" id="next-btn">Келесі</button>
+                <button class="btn-primary" id="finish-btn" style="display: none; background: #10b981;">Тестті Аяқтау</button>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen">
+            <div class="result-card">
+                <div class="result-icon" id="result-emoji">🏆</div>
+                <h2 id="result-title" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem;">Керемет!</h2>
+                <div class="score-display">
+                    <span id="correct-count">0</span> / <span id="total-count">50</span>
+                </div>
+                <p id="result-message" style="font-size: 1.2rem; color: var(--text-dim); margin-bottom: 2rem;">Сіз тамаша нәтиже көрсеттіңіз!</p>
+                <div id="time-spent" class="time-spent"></div>
+                
+                <div class="result-actions" style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn-special" id="review-mistakes-btn" style="max-width: 300px; padding: 1rem; margin: 0;">
+                        <span>🔍</span> Қатемен жұмыс
+                    </button>
+                    <button class="btn-primary" id="retry-btn">Қайталау</button>
+                    <button class="btn-outline" id="home-btn">Мәзірге қайту</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review Screen -->
+        <section id="review-screen">
+            <header>
+                <h2 style="font-size: 2rem; font-weight: 800;">Қатемен жұмыс</h2>
+                <p id="review-info" style="color: var(--text-dim);">Тек қате жауап берілген сұрақтар</p>
+            </header>
+
+            <div id="review-list" class="review-container">
+                <!-- Incorrect questions will be injected here -->
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary" id="finish-review">Аяқтау</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
